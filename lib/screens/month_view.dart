@@ -535,20 +535,23 @@ class _MonthViewState extends ConsumerState<MonthView> {
                                       ),
                                     Expanded(
                                       child: MediaQuery.withNoTextScaling(
-                                        child: Text(
-                                          event.title,
-                                          style: TextStyle(
-                                            fontSize: 11.5, // Standardized premium font size
-                                            color: isDark ? displayColor.withValues(alpha: 0.95) : displayColor,
-                                            fontWeight: (isHoliday || event.isAllDay)
-                                                ? FontWeight.w900
-                                                : FontWeight.w800,
-                                            height: 1.1,
-                                            letterSpacing: -0.2,
+                                        child: Tooltip(
+                                          message: event.title,
+                                          child: Text(
+                                            event.title,
+                                            style: TextStyle(
+                                              fontSize: 11.5, // Standardized premium font size
+                                              color: isDark ? displayColor.withValues(alpha: 0.95) : displayColor,
+                                              fontWeight: (isHoliday || event.isAllDay)
+                                                  ? FontWeight.w900
+                                                  : FontWeight.w800,
+                                              height: 1.1,
+                                              letterSpacing: -0.2,
+                                            ),
+                                            maxLines: 1,
+                                            softWrap: true,
+                                            overflow: TextOverflow.ellipsis,
                                           ),
-                                          maxLines: 2,
-                                          softWrap: true,
-                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ),

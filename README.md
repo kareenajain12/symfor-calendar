@@ -29,7 +29,7 @@ flutter run
 Date numbers in the Month view had inconsistent visual sizing/alignment across cells and states.
 
 **Fix implemented**
-No fix implemented as found the text consistent in the month view.
+Increase the font size of day and event name to improve the visual appeal of the app
 
 ### Issue 2: Event Name Visibility (Text Cut-Off Issue)
 

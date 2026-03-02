@@ -387,42 +387,23 @@ class _MonthViewState extends ConsumerState<MonthView> {
             const SizedBox(height: 2),
             // Day Number - Updated to 'fit the box' (expand to width)
             // Day Number Pill
-            Container(
-              height: 22,
-              width: 22,
-              alignment: Alignment.center,
-              decoration: (isSelected || isToday)
-                  ? BoxDecoration(
-                      color: isSelected
-                          ? theme.primaryColor
-                          : Colors.transparent,
-                      shape: BoxShape.circle,
-                      border: isToday && !isSelected
-                          ? Border.all(
-                              color: isDark ? Colors.white : Colors.black,
-                              width: 1.5,
-                            )
-                          : null,
-                    )
-                  : null,
-              child: MediaQuery.withNoTextScaling(
-                child: Text(
-                  '${day.day}',
-                  style: TextStyle(
-                    fontSize: 13, // Standardized font size
-                    fontWeight: (isSelected || isToday)
-                        ? FontWeight.bold
-                        : FontWeight.w500,
-                    color: isSelected
-                        ? Colors.white
-                        : isToday
-                        ? (isDark ? Colors.white : Colors.black)
-                        : isOutside
-                        ? Colors.grey.withValues(alpha: 0.3)
-                        : isSunday
-                        ? Colors.red
-                        : (isDark ? Colors.white : Colors.black),
-                  ),
+            MediaQuery.withNoTextScaling(
+              child: Text(
+                '${day.day}',
+                style: TextStyle(
+                  fontSize: 22, // Standardized font size
+                  fontWeight: (isSelected || isToday)
+                      ? FontWeight.bold
+                      : FontWeight.w500,
+                  color: isSelected
+                      ? Colors.white
+                      : isToday
+                      ? (isDark ? Colors.white : Colors.black)
+                      : isOutside
+                      ? Colors.grey.withValues(alpha: 0.3)
+                      : isSunday
+                      ? Colors.red
+                      : (isDark ? Colors.white : Colors.black),
                 ),
               ),
             ),
@@ -540,7 +521,7 @@ class _MonthViewState extends ConsumerState<MonthView> {
                                           child: Text(
                                             event.title,
                                             style: TextStyle(
-                                              fontSize: 11.5, // Standardized premium font size
+                                              fontSize: 14, // Standardized premium font size
                                               color: isDark ? displayColor.withValues(alpha: 0.95) : displayColor,
                                               fontWeight: (isHoliday || event.isAllDay)
                                                   ? FontWeight.w900

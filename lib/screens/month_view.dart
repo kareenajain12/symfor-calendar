@@ -97,7 +97,7 @@ class _MonthViewState extends ConsumerState<MonthView> {
                 itemBuilder: (context, index) {
                   final event = dayEvents[index];
                   final color = event.customColor ?? event.color.color;
-                  
+
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: InkWell(
@@ -143,8 +143,8 @@ class _MonthViewState extends ConsumerState<MonthView> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    event.isAllDay 
-                                      ? 'All Day' 
+                                    event.isAllDay
+                                      ? 'All Day'
                                       : '${DateFormat('h:mm a').format(event.startTime)} - ${DateFormat('h:mm a').format(event.endTime)}',
                                     style: TextStyle(
                                       fontSize: 13 * fs,
@@ -176,7 +176,7 @@ class _MonthViewState extends ConsumerState<MonthView> {
     final double fs = settings.fontSize;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    // Watch the selected date and normalize it to midnight to ensure 
+    // Watch the selected date and normalize it to midnight to ensure
     // consistent behavior across all views and date types.
     final rawSelectedDate = ref.watch(selectedDateProvider);
     final selectedDate = DateTime(rawSelectedDate.year, rawSelectedDate.month, rawSelectedDate.day);
@@ -244,7 +244,7 @@ class _MonthViewState extends ConsumerState<MonthView> {
 
               onDaySelected: (selectedDay, focusedDay) {
                 ref.read(selectedDateProvider.notifier).setDate(selectedDay);
-                
+
                 final dayEvents = _getEventsForDay(selectedDay, events);
                 if (dayEvents.isNotEmpty) {
                   _showDayEventsBottomSheet(context, selectedDay, dayEvents);
@@ -261,15 +261,15 @@ class _MonthViewState extends ConsumerState<MonthView> {
               onPageChanged: (focusedDay) {
                 // Ensure time components are stripped to match provider format
                 final newFocusedDay = DateTime(focusedDay.year, focusedDay.month, focusedDay.day);
-                
+
                 // Set this first so the local state matches the upcoming provider update
                 _lastSyncedMonthYear = DateTime(focusedDay.year, focusedDay.month);
-                
+
                 setState(() {
                   _focusedDay = newFocusedDay;
                 });
-                
-                // Use a slight delay to allow TableCalendar to finish its animation 
+
+                // Use a slight delay to allow TableCalendar to finish its animation
                 // before triggering a global state change that might cause a rebuild.
                 Future.delayed(const Duration(milliseconds: 50), () {
                   if (mounted) {
@@ -387,23 +387,40 @@ class _MonthViewState extends ConsumerState<MonthView> {
             const SizedBox(height: 2),
             // Day Number - Updated to 'fit the box' (expand to width)
             // Day Number Pill
-            MediaQuery.withNoTextScaling(
-              child: Text(
-                '${day.day}',
-                style: TextStyle(
-                  fontSize: 22, // Standardized font size
-                  fontWeight: (isSelected || isToday)
-                      ? FontWeight.bold
-                      : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : isToday
-                      ? (isDark ? Colors.white : Colors.black)
-                      : isOutside
-                      ? Colors.grey.withValues(alpha: 0.3)
-                      : isSunday
-                      ? Colors.red
-                      : (isDark ? Colors.white : Colors.black),
+            Container(
+              alignment: Alignment.center,
+              decoration: (isSelected || isToday)
+                  ? BoxDecoration(
+                color: isSelected
+                    ? theme.primaryColor
+                    : Colors.transparent,
+                shape: BoxShape.circle,
+                border: isToday && !isSelected
+                    ? Border.all(
+                  color: isDark ? Colors.white : Colors.black,
+                  width: 1.5,
+                )
+                    : null,
+              )
+                  : null,
+              child: MediaQuery.withNoTextScaling(
+                child: Text(
+                  '${day.day}',
+                  style: TextStyle(
+                    fontSize: 22, // Standardized font size
+                    fontWeight: (isSelected || isToday)
+                        ? FontWeight.bold
+                        : FontWeight.w500,
+                    color: isSelected
+                        ? Colors.white
+                        : isToday
+                        ? (isDark ? Colors.white : Colors.black)
+                        : isOutside
+                        ? Colors.grey.withValues(alpha: 0.3)
+                        : isSunday
+                        ? Colors.red
+                        : (isDark ? Colors.white : Colors.black),
+                  ),
                 ),
               ),
             ),
